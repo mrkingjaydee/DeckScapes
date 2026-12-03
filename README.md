@@ -16,13 +16,13 @@ DeckScapes is a free, open-source Decky Loader plugin for Steam Deck. Its first 
 
 ## Screenshots
 
-| Cozy Christmas | Vintage Christmas |
-| :---: | :---: |
-| ![Cozy Christmas](screenshots/Cozy.jpg) | ![Vintage Christmas](screenshots/Vintage.jpg) |
-
-### Icy Blue
-
-![Icy Blue](screenshots/Icy%20Blue.jpg)
+<p align="center">
+  <img src="screenshots/Cozy.jpg" width="49%" alt="Cozy Christmas">
+  <img src="screenshots/Vintage.jpg" width="49%" alt="Vintage Christmas">
+</p>
+<p align="center">
+  <img src="screenshots/Icy%20Blue.jpg" width="49%" alt="Icy Blue">
+</p>
 
 ### Snow-covered Library
 
