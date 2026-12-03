@@ -26,9 +26,10 @@ DeckScapes is a free, open-source Decky Loader plugin for Steam Deck. Its first 
 
 ### Snow-covered Library
 
-| | |
-| :---: | :---: |
-| ![Snow-covered Library](screenshots/Snow%20Library%201.jpg) | ![Library Accumulation](screenshots/Snow%20Library%202.jpg) |
+<p align="center">
+  <img src="screenshots/Snow%20Library%201.jpg" width="49%" alt="Snow-covered Library">
+  <img src="screenshots/Snow%20Library%202.jpg" width="49%" alt="Library Accumulation">
+</p>
 
 ## Custom Interface Compatibility
 
@@ -36,9 +37,10 @@ DeckScapes is compatible with select CSS Loader themes and third-party interface
 
 Compatibility may vary depending on the themes, plugins and customizations installed.
 
-| | |
-| :---: | :---: |
-| ![Custom Interface 1](screenshots/Custom%201.jpg) | ![Custom Interface 2](screenshots/Custom%202.jpg) |
+<p align="center">
+  <img src="screenshots/Custom%201.jpg" width="49%" alt="Custom Interface 1">
+  <img src="screenshots/Custom%202.jpg" width="49%" alt="Custom Interface 2">
+</p>
 
 ## Installation
 
