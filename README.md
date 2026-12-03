@@ -32,7 +32,7 @@ DeckScapes is a free, open-source Decky Loader plugin for Steam Deck. Its first 
 
 ## Custom Interface Compatibility
 
-DeckScapes is designed to work with the native Steam Gaming Mode interface and is also compatible with select CSS Loader themes and third-party interface customizations.
+DeckScapes is compatible with select CSS Loader themes and third-party interface customizations.
 
 Compatibility may vary depending on the themes, plugins and customizations installed.
 
