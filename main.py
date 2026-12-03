@@ -1,57 +1,134 @@
-import os
-
-# The decky plugin module is located at decky-loader/plugin
-# For easy intellisense checkout the decky-loader code repo
-# and add the `decky-loader/plugin/imports` path to `python.analysis.extraPaths` in `.vscode/settings.json`
+import json
 import decky
-import asyncio
+from pathlib import Path
 
 class Plugin:
-    # A normal method. It can be called from the TypeScript side using @decky/api.
-    async def add(self, left: int, right: int) -> int:
-        return left + right
+    def _read_settings(self):
+        path = Path(decky.DECKY_PLUGIN_SETTINGS_DIR) / "settings.json"
+        try:
+            data = json.loads(path.read_text())
+            if isinstance(data, dict):
+                return data
+        except (OSError, ValueError):
+            pass
+        return {}
 
-    async def long_running(self):
-        await asyncio.sleep(15)
-        # Passing through a bunch of random data, just as an example
-        await decky.emit("timer_event", "Hello from the backend!", True, 2)
+    def _write_settings(self, settings):
+        path = Path(decky.DECKY_PLUGIN_SETTINGS_DIR) / "settings.json"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        temp = path.with_suffix(".tmp")
+        temp.write_text(json.dumps(settings))
+        temp.replace(path)
 
-    # Asyncio-compatible long-running code, executed in a task when the plugin is loaded
     async def _main(self):
-        self.loop = asyncio.get_event_loop()
-        decky.logger.info("Hello World!")
+        decky.logger.info("DeckScapes started")
 
-    # Function called first during the unload process, utilize this to handle your plugin being stopped, but not
-    # completely removed
+    async def get_enabled(self):
+        return self._read_settings().get("enabled", False) is True
+
+    async def set_enabled(self, enabled: bool):
+        settings = self._read_settings()
+        settings["enabled"] = enabled
+        self._write_settings(settings)
+        return True
+
+    async def get_intensity(self):
+        try:
+            return max(10, min(100, int(
+                self._read_settings().get("intensity", 50)
+            )))
+        except (TypeError, ValueError):
+            return 50
+
+    async def set_intensity(self, intensity: int):
+        settings = self._read_settings()
+        settings["intensity"] = max(10, min(100, intensity))
+        self._write_settings(settings)
+        return True
+
+    def _normalize_lights(self, value):
+        defaults = {
+            "enabled": False,
+            "bulb": "incandescent",
+            "style": "scalloped",
+            "palette": "multi",
+            "sequence": "steady",
+            "speed": "normal",
+            "brightness": 100,
+            "preset": "custom"
+        }
+
+        if not isinstance(value, dict):
+            return defaults
+
+        allowed = {
+            "bulb": ["incandescent", "c9", "led", "fairy"],
+            "style": ["scalloped", "roof", "natural"],
+            "palette": ["multi", "warm", "redgreen", "ice"],
+            "sequence": [
+                "steady", "alternating", "fade",
+                "chase", "breathing", "twinkle"
+            ],
+            "speed": ["normal", "fast"],
+            "preset": [
+                "custom", "vintage", "wonderland", "magic"
+            ]
+        }
+
+        defaults["enabled"] = value.get("enabled") is True
+
+        for key, options in allowed.items():
+            if value.get(key) in options:
+                defaults[key] = value[key]
+
+        try:
+            defaults["brightness"] = max(
+                10, min(100, int(value.get("brightness", 100)))
+            )
+        except (TypeError, ValueError, OverflowError):
+            pass
+
+        return defaults
+
+    async def get_lights_settings(self):
+        return self._normalize_lights(
+            self._read_settings().get("christmas_lights", {})
+        )
+
+    async def set_lights_settings(self, value):
+        settings = self._read_settings()
+        settings["christmas_lights"] = self._normalize_lights(value)
+        self._write_settings(settings)
+        return True
+
+    def _normalize_frost(self, value):
+        if not isinstance(value, dict):
+            value = {}
+
+        result = {
+            "enabled": value.get("enabled") is True,
+            "intensity": 40
+        }
+
+        try:
+            result["intensity"] = max(
+                10, min(100, int(value.get("intensity", 40)))
+            )
+        except (TypeError, ValueError, OverflowError):
+            pass
+
+        return result
+
+    async def get_frost_settings(self):
+        return self._normalize_frost(
+            self._read_settings().get("screen_frost", {})
+        )
+
+    async def set_frost_settings(self, value):
+        settings = self._read_settings()
+        settings["screen_frost"] = self._normalize_frost(value)
+        self._write_settings(settings)
+        return True
+
     async def _unload(self):
-        decky.logger.info("Goodnight World!")
         pass
-
-    # Function called after `_unload` during uninstall, utilize this to clean up processes and other remnants of your
-    # plugin that may remain on the system
-    async def _uninstall(self):
-        decky.logger.info("Goodbye World!")
-        pass
-
-    async def start_timer(self):
-        self.loop.create_task(self.long_running())
-
-    # Migrations that should be performed before entering `_main()`.
-    async def _migration(self):
-        decky.logger.info("Migrating")
-        # Here's a migration example for logs:
-        # - `~/.config/decky-template/template.log` will be migrated to `decky.decky_LOG_DIR/template.log`
-        decky.migrate_logs(os.path.join(decky.DECKY_USER_HOME,
-                                               ".config", "decky-template", "template.log"))
-        # Here's a migration example for settings:
-        # - `~/homebrew/settings/template.json` is migrated to `decky.decky_SETTINGS_DIR/template.json`
-        # - `~/.config/decky-template/` all files and directories under this root are migrated to `decky.decky_SETTINGS_DIR/`
-        decky.migrate_settings(
-            os.path.join(decky.DECKY_HOME, "settings", "template.json"),
-            os.path.join(decky.DECKY_USER_HOME, ".config", "decky-template"))
-        # Here's a migration example for runtime data:
-        # - `~/homebrew/template/` all files and directories under this root are migrated to `decky.decky_RUNTIME_DIR/`
-        # - `~/.local/share/decky-template/` all files and directories under this root are migrated to `decky.decky_RUNTIME_DIR/`
-        decky.migrate_runtime(
-            os.path.join(decky.DECKY_HOME, "template"),
-            os.path.join(decky.DECKY_USER_HOME, ".local", "share", "decky-template"))
