@@ -2,7 +2,9 @@
 
 Bring your Deck to life with immersive dynamic environments.
 
-DeckScapes is a free, open-source Decky Loader plugin for Steam Deck. Its first environment, **Winter Wonderland**, brings animated winter effects to the Steam Gaming Mode interface.
+DeckScapes is a free, open-source Decky Loader plugin for Steam Deck. Its first environment, Winter Wonderland, brings animated winter effects to the Steam Gaming Mode interface.
+
+![Winter Wonderland](screenshots/Main%20Showcase.jpg)
 
 ## Features
 
@@ -12,9 +14,35 @@ DeckScapes is a free, open-source Decky Loader plugin for Steam Deck. Its first 
 - Effects pause during gameplay and resume when returning to the Steam interface.
 - Settings accessible from the Decky quick access menu.
 
+## Screenshots
+
+| Cozy Christmas | Vintage Christmas |
+| :---: | :---: |
+| ![Cozy Christmas](screenshots/Cozy.jpg) | ![Vintage Christmas](screenshots/Vintage.jpg) |
+
+### Icy Blue
+
+![Icy Blue](screenshots/Icy%20Blue.jpg)
+
+### Snow-covered Library
+
+| | |
+| :---: | :---: |
+| ![Snow-covered Library](screenshots/Snow%20Library%201.jpg) | ![Library Accumulation](screenshots/Snow%20Library%202.jpg) |
+
+## Custom Interface Compatibility
+
+DeckScapes is designed to work with the native Steam Gaming Mode interface and is also compatible with select CSS Loader themes and third-party interface customizations.
+
+Compatibility may vary depending on the themes, plugins and customizations installed.
+
+| | |
+| :---: | :---: |
+| ![Custom Interface 1](screenshots/Custom%201.jpg) | ![Custom Interface 2](screenshots/Custom%202.jpg) |
+
 ## Installation
 
-Install [Decky Loader](https://github.com/SteamDeckHomebrew/decky-loader) first. Download the `DeckScapes-v1.0.0.zip` release archive from this repository's Releases page when published. In Decky settings, enable Developer Mode if necessary, open the Developer menu and use Install Plugin from ZIP to select the archive.
+Install [Decky Loader](https://github.com/SteamDeckHomebrew/decky-loader) first. Download the `DeckScapes-v1.0.0.zip` release archive from this repository's Releases page. In Decky settings, enable Developer Mode if necessary, open the Developer menu and use Install Plugin from ZIP to select the archive.
 
 Open DeckScapes from the Decky menu to configure Winter Wonderland.
 
