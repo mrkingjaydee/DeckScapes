@@ -36,6 +36,7 @@ DeckScapes is designed to work with the native Steam Gaming Mode interface and i
 
 Compatibility may vary depending on the themes, plugins and customizations installed.
 
+| | |
 | :---: | :---: |
 | ![Custom Interface 1](screenshots/Custom%201.jpg) | ![Custom Interface 2](screenshots/Custom%202.jpg) |
 
