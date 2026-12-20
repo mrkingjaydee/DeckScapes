@@ -4,10 +4,7 @@
   "flags": [],
   "api_version": 1,
   "publish": {
-    "tags": [
-      "customization",
-      "utility"
-    ],
+    "tags": ["customization", "utility"],
     "description": "Bring your Deck to life with immersive dynamic environments."
   }
 }

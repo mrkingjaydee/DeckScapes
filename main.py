@@ -1,6 +1,15 @@
 import json
-import decky
 from pathlib import Path
+
+import decky
+
+
+def _percent(value, fallback):
+    try:
+        return max(10, min(100, int(value)))
+    except (TypeError, ValueError, OverflowError):
+        return fallback
+
 
 class Plugin:
     def _read_settings(self):
@@ -33,12 +42,7 @@ class Plugin:
         return True
 
     async def get_intensity(self):
-        try:
-            return max(10, min(100, int(
-                self._read_settings().get("intensity", 50)
-            )))
-        except (TypeError, ValueError):
-            return 50
+        return _percent(self._read_settings().get("intensity"), 50)
 
     async def set_intensity(self, intensity: int):
         settings = self._read_settings()
@@ -55,7 +59,7 @@ class Plugin:
             "sequence": "steady",
             "speed": "normal",
             "brightness": 100,
-            "preset": "custom"
+            "preset": "custom",
         }
 
         if not isinstance(value, dict):
@@ -66,13 +70,15 @@ class Plugin:
             "style": ["scalloped", "roof", "natural"],
             "palette": ["multi", "warm", "redgreen", "ice"],
             "sequence": [
-                "steady", "alternating", "fade",
-                "chase", "breathing", "twinkle"
+                "steady",
+                "alternating",
+                "fade",
+                "chase",
+                "breathing",
+                "twinkle",
             ],
             "speed": ["normal", "fast"],
-            "preset": [
-                "custom", "vintage", "wonderland", "magic"
-            ]
+            "preset": ["custom", "vintage", "wonderland", "magic"],
         }
 
         defaults["enabled"] = value.get("enabled") is True
@@ -81,13 +87,7 @@ class Plugin:
             if value.get(key) in options:
                 defaults[key] = value[key]
 
-        try:
-            defaults["brightness"] = max(
-                10, min(100, int(value.get("brightness", 100)))
-            )
-        except (TypeError, ValueError, OverflowError):
-            pass
-
+        defaults["brightness"] = _percent(value.get("brightness"), 100)
         return defaults
 
     async def get_lights_settings(self):
@@ -105,19 +105,10 @@ class Plugin:
         if not isinstance(value, dict):
             value = {}
 
-        result = {
+        return {
             "enabled": value.get("enabled") is True,
-            "intensity": 40
+            "intensity": _percent(value.get("intensity"), 40),
         }
-
-        try:
-            result["intensity"] = max(
-                10, min(100, int(value.get("intensity", 40)))
-            )
-        except (TypeError, ValueError, OverflowError):
-            pass
-
-        return result
 
     async def get_frost_settings(self):
         return self._normalize_frost(

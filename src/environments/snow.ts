@@ -35,7 +35,7 @@ export function startSnow(doc: Document): () => void {
     width: "100%",
     height: "100%",
     pointerEvents: "none",
-    zIndex: "9999"
+    zIndex: "9999",
   });
 
   canvas.setAttribute("aria-hidden", "true");
@@ -63,7 +63,7 @@ export function startSnow(doc: Document): () => void {
       0,
       canvas.height / Math.max(1, height),
       0,
-      0
+      0,
     );
 
     ctx.imageSmoothingEnabled = true;
@@ -83,12 +83,9 @@ export function startSnow(doc: Document): () => void {
   function createGroupFactors() {
     const group = Math.random();
 
-    if (group < 0.20)
-      return { windFactor: 0.12, turbulenceFactor: 0.08, fallBoost: 0.35 };
-    if (group < 0.52)
-      return { windFactor: 1.15, turbulenceFactor: 0.45, fallBoost: 1.5 };
-    if (group < 0.80)
-      return { windFactor: 0.22, turbulenceFactor: 0.25, fallBoost: 3.0 };
+    if (group < 0.2) return { windFactor: 0.12, turbulenceFactor: 0.08, fallBoost: 0.35 };
+    if (group < 0.52) return { windFactor: 1.15, turbulenceFactor: 0.45, fallBoost: 1.5 };
+    if (group < 0.8) return { windFactor: 0.22, turbulenceFactor: 0.25, fallBoost: 3.0 };
 
     return { windFactor: 0.65, turbulenceFactor: 1.35, fallBoost: 1.5 };
   }
@@ -105,7 +102,7 @@ export function startSnow(doc: Document): () => void {
       rotation: Math.random() * Math.PI * 2,
       spin: (Math.random() - 0.5) * 0.8,
       sprite: randomSprite(),
-      ...createGroupFactors()
+      ...createGroupFactors(),
     };
   }
 
@@ -134,9 +131,7 @@ export function startSnow(doc: Document): () => void {
 
     lastRender = time - ((time - lastRender) % frameInterval);
 
-    const dt = previous
-      ? Math.min((time - previous) / 1000, 0.05)
-      : 0.016;
+    const dt = previous ? Math.min((time - previous) / 1000, 0.05) : 0.016;
 
     previous = time;
 
@@ -145,10 +140,8 @@ export function startSnow(doc: Document): () => void {
     const storm = Math.pow(Math.max(0, (level - 50) / 50), 2);
 
     if (time >= nextGust) {
-      gustTarget = Math.random() < 0.15
-        ? 0
-        : (Math.random() < 0.5 ? -1 : 1) *
-          (60 + Math.random() * 240);
+      gustTarget =
+        Math.random() < 0.15 ? 0 : (Math.random() < 0.5 ? -1 : 1) * (60 + Math.random() * 240);
 
       gustResponse = 0.7 + Math.random() * 4.0;
       nextGust = time + 600 + Math.random() * 6500;
@@ -165,7 +158,7 @@ export function startSnow(doc: Document): () => void {
         ? 12 + level * 1.76
         : level <= 75
           ? 100 + (level - 50) * 5
-          : 225 + (level - 75) * 11
+          : 225 + (level - 75) * 11,
     );
 
     while (flakes.length < count) {
@@ -193,36 +186,27 @@ export function startSnow(doc: Document): () => void {
       let stormSpin = 0;
 
       if (stormActive) {
-        const localPhase =
-          flake.x * 0.009 +
-          flake.y * 0.007 +
-          localTime;
+        const localPhase = flake.x * 0.009 + flake.y * 0.007 + localTime;
 
         const phase = localPhase + flake.phase * 0.4;
 
-        turbulenceX =
-          Math.sin(phase) * 110 +
-          Math.cos(turbulenceTimeX + flake.phase) * 65;
+        turbulenceX = Math.sin(phase) * 110 + Math.cos(turbulenceTimeX + flake.phase) * 65;
 
-        turbulenceY =
-          Math.cos(phase) * 90 +
-          Math.sin(turbulenceTimeY + flake.phase) * 55;
+        turbulenceY = Math.cos(phase) * 90 + Math.sin(turbulenceTimeY + flake.phase) * 55;
 
-        stormSpin =
-          Math.sin(localPhase + flake.phase) * storm * 3.5;
+        stormSpin = Math.sin(localPhase + flake.phase) * storm * 3.5;
       }
 
-      flake.y += (
-        flake.speed *
-          (baseFall + storm * flake.fallBoost) +
-        turbulenceY * storm * flake.turbulenceFactor
-      ) * dt;
+      flake.y +=
+        (flake.speed * (baseFall + storm * flake.fallBoost) +
+          turbulenceY * storm * flake.turbulenceFactor) *
+        dt;
 
-      flake.x += (
-        Math.sin(driftTime + flake.phase) * 12 +
-        wind * flake.drift * flake.windFactor +
-        turbulenceX * storm * flake.turbulenceFactor
-      ) * dt;
+      flake.x +=
+        (Math.sin(driftTime + flake.phase) * 12 +
+          wind * flake.drift * flake.windFactor +
+          turbulenceX * storm * flake.turbulenceFactor) *
+        dt;
 
       flake.rotation += (flake.spin + stormSpin) * dt;
 
@@ -260,7 +244,7 @@ export function startSnow(doc: Document): () => void {
         -scaleX * sin,
         scaleY * cos,
         scaleX * flake.x,
-        scaleY * flake.y
+        scaleY * flake.y,
       );
 
       ctx.globalAlpha = alpha;

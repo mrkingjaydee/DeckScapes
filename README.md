@@ -44,20 +44,21 @@ Compatibility may vary depending on the themes, plugins and customizations insta
 
 ## Installation
 
-Install [Decky Loader](https://github.com/SteamDeckHomebrew/decky-loader) first. Download the `DeckScapes-v1.0.0.zip` release archive from this repository's Releases page. In Decky settings, enable Developer Mode if necessary, open the Developer menu and use Install Plugin from ZIP to select the archive.
+Install [Decky Loader](https://github.com/SteamDeckHomebrew/decky-loader) first. Download the installable DeckScapes ZIP from this repository's Releases page. In Decky settings, enable Developer Mode if necessary, open the Developer menu and use Install Plugin from ZIP to select the archive.
 
 Open DeckScapes from the Decky menu to configure Winter Wonderland.
 
 ## Development
 
-The project uses the Decky plugin template, TypeScript and Rollup. With Node.js and pnpm 9 installed, run:
+The project uses the Decky plugin template, TypeScript and Rollup. With Node.js and pnpm 9 installed, run the following commands.
 
 ```sh
 pnpm install --frozen-lockfile
+pnpm test
 pnpm build
 ```
 
-The frontend build is generated in `dist/`.
+`pnpm test` checks the TypeScript types. The frontend build is generated in `dist/`.
 
 ## Feedback
 
@@ -66,3 +67,5 @@ Report bugs or suggestions through this repository's Issues page. Please include
 ## License
 
 BSD 3-Clause. See [LICENSE](LICENSE) for copyright notices and terms. Built using the Steam Deck Homebrew Decky plugin template.
+
+The frontend includes code from [@decky/api](https://github.com/SteamDeckHomebrew/loader-api) under LGPL-2.1. The [license file](LICENSE) includes its terms, source location and rebuild instructions.
